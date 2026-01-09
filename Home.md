@@ -28,7 +28,18 @@ Pour résoudre ce problème, j'ai d'abord analysé les échanges entre le client
 Outil 1 : Links <br>
 J'ai exécuté la commande links http://www.woodytoys.lab depuis la machine « direction ». Le résultat attendu était un code 200 OK suivi du téléchargement (ou de l'affichage) du fichier index.html. Malheureusement, le code obtenu était un 404 Not Found.
 
-Interprétation : Le serveur est joignable car nous n'avons pas de « timeout », mais il ne trouve pas la ressource demandée. De plus, en me fiant à la description du bug, j'ai testé la commande links http://www.woodytoys.lab/index.html : celle-ci fonctionne sans problème. J'en déduis que le problème se situe au niveau de la gestion de l'index par défaut.
+Interprétation : <br>
+Le serveur est joignable car nous n'avons pas de « timeout », mais il ne trouve pas la ressource demandée. De plus, en me fiant à la description du bug, j'ai testé la commande links http://www.woodytoys.lab/index.html et celle-ci fonctionne sans problème. J'en déduis que le problème se situe au niveau de la gestion de l'index par défaut.
+<br>
+<br>
+Outil 2 : Wireshark <br>
+J'ai fait une capture des échanges réseau entre le client et le serveur. Le résultat attendu était un échange composé d'une requête GET et d'une réponse (code 200). Le résultat obtenu est un handshake TCP réussi (SYN, SYN-ACK, ACK), suivi d'une requête HTTP GET et d'une réponse 404 Not Found.
+<br>
+<br>
+Interprétation : La couche réseau est hors de cause dans notre situation, car le serveur reçoit bien la requête et est capable de retourner une réponse. Le problème se situe donc au niveau de la couche applicative (configuration du serveur Web).
+<br>
+<br>
+<img width="1601" height="322" alt="2-capture-wrs" src="https://github.com/user-attachments/assets/fdfac52e-908e-48ea-9d73-9059028693d4" />
 
 
 
