@@ -7,14 +7,18 @@
 
 ## 1. Bug Report
 
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.  
+Description de la structure du système : <br>
+Notre problème se situe sur l'infrastructure réseau « Woodytoys.lab ». Le service touché par cette panne est le serveur web hébergé sur la machine www (IP : 192.168.0.4).
 
+Circonstances de l'anomalie : <br>
+Le bug survient lorsqu'un client tente d'accéder à la racine du site web.
 
-Il doit donc contenir les informations suivantes : 
+Bug observé : <br>
+Le serveur retourne un code d'erreur 404 Not Found. La page et son contenu ne s'affichent pas, alors que nous constatons que l'accès direct au fichier (http://www.woodytoys.lab/index.html) fonctionne sans problème.
+<br>
+<br>
+<img width="804" height="260" alt="1-links-http-www-woodytoys-lab" src="https://github.com/user-attachments/assets/124a1a26-6641-4738-ac5c-d97c541a69f1" />
 
-- Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.). 
-- Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug?  Quels inputs?)
-- Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.  
  
 ## 2. Collecte des symptômes
 
