@@ -22,6 +22,16 @@ Le serveur retourne un code d'erreur 404 Not Found. La page et son contenu ne s'
  
 ## 2. Collecte des symptômes
 
+Pour résoudre ce problème, j'ai d'abord analysé les échanges entre le client et le serveur afin d'identifier l'origine de l'anomalie. J'ai utilisé plusieurs outils qui m'ont servi à trouver la source du bug.
+<br>
+<br>
+Outil 1 : Links <br>
+J'ai exécuté la commande links http://www.woodytoys.lab depuis la machine « direction ». Le résultat attendu était un code 200 OK suivi du téléchargement (ou de l'affichage) du fichier index.html. Malheureusement, le code obtenu était un 404 Not Found.
+
+Interprétation : Le serveur est joignable car nous n'avons pas de « timeout », mais il ne trouve pas la ressource demandée. De plus, en me fiant à la description du bug, j'ai testé la commande links http://www.woodytoys.lab/index.html : celle-ci fonctionne sans problème. J'en déduis que le problème se situe au niveau de la gestion de l'index par défaut.
+
+
+
 Après la description du bug vient la phase d'enquête.  Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré.  Pour cela, à vous d'utiliser les bons outils ! 
 
 Dans ce rapport, pour chaque outil utilisé : 
